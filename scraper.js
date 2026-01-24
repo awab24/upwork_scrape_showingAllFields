@@ -17,6 +17,10 @@ class WorkingUpworkScraper_NoCookie {
     async init(cookieData = null) {
         console.log("Intializing browser....");
         try{
+            const chromePath =
+                process.env.CHROME_BIN ||
+                process.env.CHROME_PATH ||
+                undefined;
             const {browser, page} = await connect({
                 headless: true, 
                 args: [
@@ -25,6 +29,7 @@ class WorkingUpworkScraper_NoCookie {
                     "--disable-dev-shm-usage", 
                     "--disable-gpu",
                 ],
+                customConfig: chromePath ? {chromePath} : {},
                 fingerprint: true,
                 turnstile: true,
                 connectOption: {
