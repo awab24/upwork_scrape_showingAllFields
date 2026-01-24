@@ -18,7 +18,7 @@ class WorkingUpworkScraper_NoCookie {
         console.log("Intializing browser....");
         try{
             const {browser, page} = await connect({
-                headless: false, 
+                headless: true, 
                 args: [
                     "--no-sandbox", 
                     "--disable-setuid-sandbox", 
