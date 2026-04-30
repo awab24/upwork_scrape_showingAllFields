@@ -83,7 +83,7 @@ app.post ("/scrape", async (req, res) => {
         await scraper.close();
     }
   });
-    app.listen(PORT, () => {
+    app.listen(PORT, "0.0.0.0", () => {
         console.log(`Upwork Scraper API listening on http://localhost:${PORT}`);
   
 });
