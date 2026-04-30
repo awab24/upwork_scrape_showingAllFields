@@ -8,6 +8,7 @@ RUN apt-get update && apt-get install -y \
 
 ENV CHROME_BIN=/usr/bin/chromium
 ENV PORT=3000
+ENV DISPLAY=:99
 
 WORKDIR /app
 
@@ -18,4 +19,4 @@ COPY . .
 
 EXPOSE 3000
   
-CMD ["xvfb-run", "-a", "npm", "run", "start"]
+CMD ["sh", "-c", "Xvfb :99 -screen 0 1280x720x24 >/tmp/xvfb.log 2>&1 & node server.js"]

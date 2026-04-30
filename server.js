@@ -14,6 +14,8 @@ app.use (express.json({limit: "5mb"}));
 const HOST = "0.0.0.0";
 const PORT = process.env.PORT || 3000;
 
+console.log(`Starting Upwork Scraper API with PORT=${PORT}`);
+
 // API Health check endpoint
 
 app.get("/", (req, res) => {
