@@ -22,7 +22,7 @@ class WorkingUpworkScraper_NoCookie {
                 process.env.CHROME_PATH ||
                 undefined;
             const {browser, page} = await connect({
-                headless: true, 
+                headless: false, 
                 args: [
                     "--no-sandbox", 
                     "--disable-setuid-sandbox", 
