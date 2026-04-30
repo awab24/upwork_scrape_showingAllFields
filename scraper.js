@@ -69,8 +69,8 @@ class WorkingUpworkScraper_NoCookie {
         console.log(`Navigating to ${normalizedUrl}......`);
         try {
             await this.page.goto(normalizedUrl, {
-                waitUntil: "networkidle0",
-                timeout: 60000,
+                waitUntil: "domcontentloaded",
+                timeout: 120000,
             });
             const passed = await this.waitForCloudflareComplete();
             if (!passed) {
