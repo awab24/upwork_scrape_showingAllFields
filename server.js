@@ -6,11 +6,12 @@ const express = require ("express");
 const WorkingUpworkScraper_NoCookie = require("./scraper");
 
 const app = express();
-
+  
 //Use express's json parser and increase the payload limit to accomodate large cookie objects
 
 app.use (express.json({limit: "5mb"}));
-
+ 
+const HOST = "0.0.0.0";
 const PORT = process.env.PORT || 3000;
 
 // API Health check endpoint
@@ -83,7 +84,7 @@ app.post ("/scrape", async (req, res) => {
         await scraper.close();
     }
   });
-    app.listen(PORT, "0.0.0.0", () => {
-        console.log(`Upwork Scraper API listening on http://localhost:${PORT}`);
+    app.listen(PORT, HOST, () => {
+        console.log(`Upwork Scraper API listening on http://${HOST}:${PORT}`);
   
 });

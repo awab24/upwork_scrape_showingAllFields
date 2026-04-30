@@ -7,12 +7,15 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 ENV CHROME_BIN=/usr/bin/chromium
+ENV PORT=3000
 
 WORKDIR /app
 
 COPY package*.json ./
 RUN npm ci
   
-COPY . .
+COPY . .  
 
+EXPOSE 3000
+  
 CMD ["xvfb-run", "-a", "npm", "run", "start"]
